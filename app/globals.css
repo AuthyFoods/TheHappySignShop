@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --color-ink-950: #150a38;
+  --color-ink-900: #1d0d4d;
+  --color-ink-800: #2b1370;
+  --color-ink-700: #3c1a93;
+  --color-brand-50: #f6f2ff;
+  --color-brand-100: #ece4ff;
+  --color-brand-200: #d9c9ff;
+  --color-brand-300: #bfa3ff;
+  --color-brand-400: #a177ff;
+  --color-brand-500: #8d58f7;
+  --color-brand-600: #7536ee;
+  --color-brand-700: #5c24c9;
+  --color-sun-300: #ffe27a;
+  --color-sun-400: #ffd23f;
+  --color-sun-500: #ffc61a;
+  --color-sun-600: #f5a800;
+
+  /* body text scale, bumped ~6% for readability */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.3125rem;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-spin-slow: spin 28s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.4s ease-out infinite;
+  --animate-nudge: nudge 1.6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-16px) rotate(calc(var(--r, 0deg) + 2deg)); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes nudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(6px); }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(255 198 26 / 0.55); }
+    100% { box-shadow: 0 0 0 18px rgb(255 198 26 / 0); }
+  }
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: #f8f5ff;
+  color: #1d0d4d;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: #ffc61a; color: #140833; }
+
+/* Themed scrollbar (Chrome / Edge / Safari): violet gradient thumb on a soft lavender track */
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: #ece5ff; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #8d58f7, #5c24c9);
+  border-radius: 999px;
+  border: 3px solid #ece5ff;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #a177ff, #7536ee); }
+::-webkit-scrollbar-corner { background: #ece5ff; }
+/* Firefox has no gradient/pseudo support, so use the standard properties only there
+   (setting them in Chrome would disable the styled version above). */
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-color: #7536ee #ece5ff; scrollbar-width: auto; }
+}
+
+/* Grain overlay for premium texture */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.text-gradient-sun {
+  background: linear-gradient(100deg, #ffc61a 0%, #ffe27a 25%, #ffc61a 50%, #ff9d2e 75%, #ffc61a 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-text 5s linear infinite;
+}
+@keyframes shimmer-text {
+  to { background-position: -200% 0; }
+}
+
+/* Light sweep across primary buttons */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  transform: skewX(-20deg) translateX(-100%);
+  animation: shine 3.6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+@keyframes shine {
+  0%, 55% { transform: skewX(-20deg) translateX(-100%); }
+  100% { transform: skewX(-20deg) translateX(480%); }
+}
+
+/* Slow drifting decorative shapes */
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  33% { transform: translate3d(14px, -22px, 0) rotate(8deg); }
+  66% { transform: translate3d(-12px, 12px, 0) rotate(-6deg); }
+}
+.animate-drift { animation: drift 9s ease-in-out infinite; }
+.text-gradient-brand {
+  background: linear-gradient(100deg, #6d33e0 0%, #a177ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.glass {
+  background: rgb(255 255 255 / 0.07);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
