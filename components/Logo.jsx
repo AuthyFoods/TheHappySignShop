@@ -1,14 +1,16 @@
 import Image from "next/image";
 
-export default function Logo({ dark = false, className = "" }) {
+// Full brand logo (wordmark + smiley). The artwork is a light-on-dark version, so it is meant for the
+// navy header / footer. Size it with the `className` height (e.g. "h-12"); width follows automatically.
+export default function Logo({ className = "h-12 sm:h-14" }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <Image src="/logo-mark.png" alt="" width={271} height={256} priority className="h-10 w-auto" />
-      <span className={`text-[15px] font-extrabold leading-[1.05] tracking-tight ${dark ? "text-white" : "text-ink-900"}`}>
-        The Happy
-        <br />
-        Signshop
-      </span>
-    </span>
+    <Image
+      src="/logo.png"
+      alt="The Happy Signshop"
+      width={900}
+      height={434}
+      priority
+      className={`w-auto ${className}`}
+    />
   );
 }

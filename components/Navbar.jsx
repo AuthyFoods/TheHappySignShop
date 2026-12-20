@@ -54,7 +54,7 @@ export default function Navbar() {
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5">
           <a href="#home" aria-label="The Happy Signshop home">
-            <Logo dark />
+            <Logo />
           </a>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
@@ -136,7 +136,7 @@ export default function Navbar() {
 
               {/* top bar */}
               <div className="relative flex items-center justify-between px-6 pb-4 pt-6">
-                <Logo dark />
+                <Logo className="h-12" />
                 <button
                   onClick={close}
                   aria-label="Close menu"

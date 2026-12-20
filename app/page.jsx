@@ -15,10 +15,12 @@ import ScrollProgress from "@/components/ScrollProgress";
 import FloatingActions from "@/components/FloatingActions";
 import CursorGlow from "@/components/CursorGlow";
 import ClickBurst from "@/components/ClickBurst";
+import StructuredData from "@/components/StructuredData";
 
 export default function Home() {
   return (
     <>
+      <StructuredData />
       <ScrollProgress />
       <CursorGlow />
       <ClickBurst />
