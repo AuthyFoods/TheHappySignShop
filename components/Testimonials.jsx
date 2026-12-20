@@ -17,13 +17,36 @@ function Card({ t }) {
       {t.img ? (
         /* customer photo */
         <div className="relative min-h-[225px] flex-1 overflow-hidden bg-brand-50 sm:min-h-[285px]">
-          <Image
-            src={t.img}
-            alt={t.imgAlt || `Photo shared by ${t.name}`}
-            fill
-            sizes="(min-width:640px) 380px, 300px"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
-          />
+          {t.imgFit === "cover" ? (
+            /* portrait / tall photos: fill the box and focus on the important part */
+            <Image
+              src={t.img}
+              alt={t.imgAlt || `Photo shared by ${t.name}`}
+              fill
+              sizes="(min-width:640px) 380px, 300px"
+              style={{ objectPosition: t.imgPos || "50% 50%" }}
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+          ) : (
+            <>
+              {/* landscape photos: shown in full; a blurred copy fills any spare space */}
+              <Image
+                src={t.img}
+                alt=""
+                fill
+                aria-hidden="true"
+                sizes="120px"
+                className="scale-125 object-cover opacity-70 blur-2xl"
+              />
+              <Image
+                src={t.img}
+                alt={t.imgAlt || `Photo shared by ${t.name}`}
+                fill
+                sizes="(min-width:640px) 380px, 300px"
+                className="object-contain transition-transform duration-700 group-hover:scale-105"
+              />
+            </>
+          )}
         </div>
       ) : (
         /* no photo: the review itself fills the same space, so every card lines up */
