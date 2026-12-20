@@ -111,20 +111,20 @@ export default function Hero() {
             transition={{ delay: 0.95 }}
             className="mt-5 flex flex-nowrap gap-3 sm:mt-8 sm:gap-4"
           >
-            <Magnetic>
+            <Magnetic className="min-w-0 flex-1 sm:flex-none">
               <a
                 href="#products"
-                className="btn-shine inline-flex items-center justify-center whitespace-nowrap rounded-full bg-sun-500 px-5 py-3 text-sm font-bold text-ink-900 shadow-xl shadow-sun-500/30 transition hover:bg-sun-400 hover:shadow-sun-500/50 active:scale-95 sm:px-7 sm:py-3.5 sm:text-base"
+                className="btn-shine flex w-full items-center justify-center whitespace-nowrap rounded-full bg-sun-500 px-3 py-3 text-[14px] sm:inline-flex sm:w-auto font-bold text-ink-900 shadow-xl shadow-sun-500/30 transition hover:bg-sun-400 hover:shadow-sun-500/50 active:scale-95 sm:px-7 sm:py-3.5 sm:text-base"
               >
                 Shop Products
               </a>
             </Magnetic>
-            <Magnetic>
+            <Magnetic className="min-w-0 flex-1 sm:flex-none">
               <a
                 href={waLink(WA.quote)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass inline-flex items-center justify-center whitespace-nowrap rounded-full px-5 py-3 text-sm font-bold text-white transition hover:bg-white/15 active:scale-95 sm:px-7 sm:py-3.5 sm:text-base"
+                className="glass flex w-full items-center justify-center whitespace-nowrap rounded-full px-3 py-3 text-[14px] sm:inline-flex sm:w-auto font-bold text-white transition hover:bg-white/15 active:scale-95 sm:px-7 sm:py-3.5 sm:text-base"
               >
                 Get Custom Quote
               </a>
